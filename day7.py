@@ -1,17 +1,6 @@
 #find shovel coordinates
 import re
 
-"""
-A is at 10606,13707
-B is +17,-161 from A
-C is -91,+60 from D
-E is at 10379,13888
-G is +0,-0 from H
-SHOVEL is between F and C
-F is at 9960,13817
-D is between E and B
-"""
-
 filename = "day7_input.txt"
 locations = {}
 with open(filename, 'r') as f:
@@ -38,8 +27,7 @@ def find_prev(locations, coords, key):
     if pos.startswith("at"):
         #print("at")
         c = parse(pos)
-        #print(c)
-        #c = pos.strip("at ").split(",")
+        #print("c is:", c)
         coords[key] = (int(c[0]), int(c[1]))
     elif pos.startswith("between"):
         #print("between")
@@ -58,8 +46,6 @@ def find_prev(locations, coords, key):
         d = get_loc(locations, coords, a)
         e = (c[0] + d[0], c[1] + d[1])
         coords[key] = e
-        # b = find_prev(locations, coords, a)
-        # d = ((b[0] + c[0])/2, (b[1] + c[1])/2)
     return coords[key]
 
 coords = {}
